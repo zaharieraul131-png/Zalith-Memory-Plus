@@ -255,6 +255,15 @@ fun GameSettingsScreen(
                                     ),
                                     style = MaterialTheme.typography.bodyMedium
                                 )
+                                Text(
+                                    text = stringResource(
+                                        if (memory.isLowMemory) R.string.settings_game_memory_low
+                                        else R.string.settings_game_memory_normal
+                                    ),
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = if (memory.isLowMemory) MaterialTheme.colorScheme.error
+                                    else MaterialTheme.colorScheme.onSurfaceVariant
+                                )
                                 if (memory.hasSwap) {
                                     Text(
                                         text = stringResource(

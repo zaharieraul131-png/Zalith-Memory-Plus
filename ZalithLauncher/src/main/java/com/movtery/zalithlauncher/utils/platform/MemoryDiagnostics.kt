@@ -10,6 +10,7 @@
 
 package com.movtery.zalithlauncher.utils.platform
 
+import android.app.ActivityManager
 import android.content.Context
 import androidx.annotation.WorkerThread
 import java.io.File
@@ -40,7 +41,8 @@ data class MemoryDiagnostics(
  */
 @WorkerThread
 fun getMemoryDiagnostics(context: Context): MemoryDiagnostics {
-    val memoryInfo = getMemoryInfo(context)
+    val activityManager = context.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
+    val memoryInfo = ActivityManager.MemoryInfo().also(activityManager::getMemoryInfo)
     val procMemory = readProcMemInfo()
 
     return MemoryDiagnostics(

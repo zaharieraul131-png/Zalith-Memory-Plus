@@ -1930,12 +1930,21 @@
     <string name="settings_game_java_runtime_title">Java Runtime</string>
     <!-- Summary of the Java runtime item in the Game settings tab -->
     <string name="settings_game_java_runtime_summary">Specify the default Java environment to use</string>
-    <!-- Slider title in the Game tab and version settings for the memory given to the game -->
+    <!-- Title of the memory diagnostics card in the Game settings tab -->
     <string name="settings_game_memory_diagnostics_title">Memory detected by Android</string>
+    <!-- Physical RAM total reported by Android; %1$d is the amount in MB -->
     <string name="settings_game_memory_physical">%1$d MB physical RAM</string>
-    <string name="settings_game_memory_swap">%1$d MB system swap detected (may include RAM expansion)</string>
+    <!-- Currently available physical RAM reported by Android; %1$d is the amount in MB -->
+    <string name="settings_game_memory_available">%1$d MB physical RAM currently available</string>
+    <!-- Total Linux swap reported by the system; %1$d is the amount in MB -->
+    <string name="settings_game_memory_swap">%1$d MB system swap detected</string>
+    <!-- Used Linux swap reported by the system; %1$d is the amount in MB -->
+    <string name="settings_game_memory_swap_used">%1$d MB system swap currently used</string>
+    <!-- Empty state when Android does not expose Linux swap counters to the launcher -->
     <string name="settings_game_memory_no_swap">No system swap is exposed to Zalith on this device.</string>
+    <!-- Loading state while memory diagnostics are read off the main thread -->
     <string name="settings_game_memory_diagnostics_loading">Reading memory information…</string>
+    <!-- Safety note explaining why system swap is not added to the Minecraft heap slider -->
     <string name="settings_game_memory_swap_note">Swap is not physical RAM and cannot safely be added to Minecraft’s Java heap.</string>
     <string name="settings_game_java_memory_title">Memory Allocation</string>
     <!-- Summary of the memory allocation slider in the Game settings tab -->

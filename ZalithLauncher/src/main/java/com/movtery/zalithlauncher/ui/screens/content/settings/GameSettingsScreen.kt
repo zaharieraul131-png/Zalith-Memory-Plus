@@ -248,11 +248,25 @@ fun GameSettingsScreen(
                                     ),
                                     style = MaterialTheme.typography.bodyMedium
                                 )
+                                Text(
+                                    text = stringResource(
+                                        R.string.settings_game_memory_available,
+                                        memory.physicalAvailableBytes.bytesToMB(decimals = 0).toInt()
+                                    ),
+                                    style = MaterialTheme.typography.bodyMedium
+                                )
                                 if (memory.hasSwap) {
                                     Text(
                                         text = stringResource(
                                             R.string.settings_game_memory_swap,
                                             memory.swapTotalBytes.bytesToMB(decimals = 0).toInt()
+                                        ),
+                                        style = MaterialTheme.typography.bodyMedium
+                                    )
+                                    Text(
+                                        text = stringResource(
+                                            R.string.settings_game_memory_swap_used,
+                                            memory.swapUsedBytes.bytesToMB(decimals = 0).toInt()
                                         ),
                                         style = MaterialTheme.typography.bodyMedium
                                     )

@@ -9,6 +9,7 @@ A community development fork of [Zalith Launcher 2](https://github.com/ZalithLau
 - Report physical RAM using Android's `ActivityManager.MemoryInfo`.
 - Report total and currently available physical RAM using Android's `ActivityManager.MemoryInfo`.
 - Report total and currently used Linux swap when exposed through `/proc/meminfo`.
+- Show Android's current low-memory warning state from `ActivityManager.MemoryInfo`.
 - Clearly distinguish physical RAM, swap, and the JVM heap limit.
 - Keep all memory diagnostics off the UI thread.
 - Investigate whether HONOR devices expose RAM Turbo information through a supported system interface.
@@ -20,7 +21,7 @@ A community development fork of [Zalith Launcher 2](https://github.com/ZalithLau
 On the `feature/memory-diagnostics` branch:
 
 - Added `MemoryDiagnostics.kt`, which reads total/available physical memory from Android and `SwapTotal` / `SwapFree` from `/proc/meminfo`.
-- Added a diagnostics card to the Game settings screen showing total physical RAM, currently available physical RAM, total swap, and currently used swap.
+- Added a diagnostics card to the Game settings screen showing total physical RAM, currently available physical RAM, Android's low-memory state, total swap, and currently used swap.
 - Added localized English labels and translator context comments.
 - Reads Android memory information on a background dispatcher so the settings UI is not blocked.
 - Retains the upstream physical-RAM-based allocation ceiling; swap is diagnostic-only and is never added to `-Xmx`.

@@ -7,8 +7,10 @@ A community development fork of [Zalith Launcher 2](https://github.com/ZalithLau
 ## Goals
 
 - Report physical RAM using Android's `ActivityManager.MemoryInfo`.
-- Report Linux swap counters when exposed through `/proc/meminfo`.
+- Report total and currently available physical RAM using Android's `ActivityManager.MemoryInfo`.
+- Report total and currently used Linux swap when exposed through `/proc/meminfo`.
 - Clearly distinguish physical RAM, swap, and the JVM heap limit.
+- Keep all memory diagnostics off the UI thread.
 - Investigate whether HONOR devices expose RAM Turbo information through a supported system interface.
 - Improve memory allocation guidance without recommending unsafe heap sizes.
 - Preserve upstream Zalith Launcher functionality and make changes in isolated, reviewable commits.
@@ -18,12 +20,14 @@ A community development fork of [Zalith Launcher 2](https://github.com/ZalithLau
 On the `feature/memory-diagnostics` branch:
 
 - Added `MemoryDiagnostics.kt`, which reads total/available physical memory from Android and `SwapTotal` / `SwapFree` from `/proc/meminfo`.
-- Added a diagnostics card to the game settings screen.
-- Added localized English labels explaining that swap is not physical RAM.
+- Added a diagnostics card to the Game settings screen showing total physical RAM, currently available physical RAM, total swap, and currently used swap.
+- Added localized English labels and translator context comments.
+- Reads Android memory information on a background dispatcher so the settings UI is not blocked.
+- Retains the upstream physical-RAM-based allocation ceiling; swap is diagnostic-only and is never added to `-Xmx`.
 
 The diagnostics reader runs on `Dispatchers.IO`. If Android restricts access to `/proc/meminfo`, swap is shown as unavailable rather than guessed.
 
-## What this does not do yet
+## Safety and limitations
 
 - It does **not** make Android or the kernel expose HONOR RAM Turbo as additional physical RAM.
 - It does **not** increase the amount of memory physically installed in the phone.
@@ -57,7 +61,7 @@ The upstream CI workflow also builds architecture variants. Check the **Actions*
 
 ## Project status
 
-**Experimental / work in progress.** The current branch contains an initial memory diagnostics implementation. Compilation, UI verification, HONOR-specific detection, allocation policy, and device testing are still pending.
+**Experimental / ready for device testing once CI produces an APK.** The branch contains physical-RAM and swap diagnostics, but it has not yet been verified by a successful CI build or on-device test. HONOR-specific RAM Turbo attribution is not implemented because the public Android interfaces do not reliably expose the vendor feature as a separate value.
 
 ## Upstream and licensing
 

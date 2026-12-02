@@ -1931,6 +1931,12 @@
     <!-- Summary of the Java runtime item in the Game settings tab -->
     <string name="settings_game_java_runtime_summary">Specify the default Java environment to use</string>
     <!-- Slider title in the Game tab and version settings for the memory given to the game -->
+    <string name="settings_game_memory_diagnostics_title">Memory detected by Android</string>
+    <string name="settings_game_memory_physical">%1$d MB physical RAM</string>
+    <string name="settings_game_memory_swap">%1$d MB system swap detected (may include RAM expansion)</string>
+    <string name="settings_game_memory_no_swap">No system swap is exposed to Zalith on this device.</string>
+    <string name="settings_game_memory_diagnostics_loading">Reading memory information…</string>
+    <string name="settings_game_memory_swap_note">Swap is not physical RAM and cannot safely be added to Minecraft’s Java heap.</string>
     <string name="settings_game_java_memory_title">Memory Allocation</string>
     <!-- Summary of the memory allocation slider in the Game settings tab -->
     <string name="settings_game_java_memory_summary">Adjust Minecraft\'s memory usage</string>

@@ -26,7 +26,9 @@ data class MemoryDiagnostics(
     val physicalTotalBytes: Long,
     val physicalAvailableBytes: Long,
     val swapTotalBytes: Long,
-    val swapFreeBytes: Long
+    val swapFreeBytes: Long,
+    val isLowMemory: Boolean,
+    val lowMemoryThresholdBytes: Long
 ) {
     val swapUsedBytes: Long
         get() = (swapTotalBytes - swapFreeBytes).coerceAtLeast(0L)
@@ -49,7 +51,9 @@ fun getMemoryDiagnostics(context: Context): MemoryDiagnostics {
         physicalTotalBytes = memoryInfo.totalMem,
         physicalAvailableBytes = memoryInfo.availMem,
         swapTotalBytes = procMemory["SwapTotal"] ?: 0L,
-        swapFreeBytes = procMemory["SwapFree"] ?: 0L
+        swapFreeBytes = procMemory["SwapFree"] ?: 0L,
+        isLowMemory = memoryInfo.lowMemory,
+        lowMemoryThresholdBytes = memoryInfo.threshold
     )
 }
 

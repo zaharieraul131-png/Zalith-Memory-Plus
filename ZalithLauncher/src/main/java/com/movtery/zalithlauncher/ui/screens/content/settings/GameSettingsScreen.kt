@@ -30,6 +30,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.produceState
 import androidx.compose.ui.Alignment
@@ -67,6 +68,7 @@ import com.movtery.zalithlauncher.ui.screens.content.settings.layouts.StringList
 import com.movtery.zalithlauncher.ui.screens.content.settings.layouts.SwitchSettingsCard
 import com.movtery.zalithlauncher.ui.screens.content.settings.layouts.TextInputSettingsCard
 import com.movtery.zalithlauncher.utils.platform.getMaxMemoryForSettings
+import com.movtery.zalithlauncher.utils.platform.MemoryDiagnostics
 import com.movtery.zalithlauncher.utils.platform.getMemoryDiagnostics
 import com.movtery.zalithlauncher.utils.platform.bytesToMB
 import com.movtery.zalithlauncher.viewmodel.EventViewModel
@@ -215,7 +217,7 @@ fun GameSettingsScreen(
                     }
 
                     val context = LocalContext.current
-                    val memoryDiagnostics by produceState(
+                    val memoryDiagnostics by produceState<MemoryDiagnostics?>(
                         initialValue = null,
                         key1 = context
                     ) {

@@ -19,6 +19,7 @@
 package com.movtery.zalithlauncher.ui.screens.content.settings
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -30,6 +31,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.produceState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -37,6 +39,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import com.movtery.zalithlauncher.R
 import com.movtery.zalithlauncher.game.multirt.RuntimesManager
 import com.movtery.zalithlauncher.game.plugin.natives.NativePlugin
@@ -63,6 +67,8 @@ import com.movtery.zalithlauncher.ui.screens.content.settings.layouts.StringList
 import com.movtery.zalithlauncher.ui.screens.content.settings.layouts.SwitchSettingsCard
 import com.movtery.zalithlauncher.ui.screens.content.settings.layouts.TextInputSettingsCard
 import com.movtery.zalithlauncher.utils.platform.getMaxMemoryForSettings
+import com.movtery.zalithlauncher.utils.platform.getMemoryDiagnostics
+import com.movtery.zalithlauncher.utils.platform.bytesToMB
 import com.movtery.zalithlauncher.viewmodel.EventViewModel
 import com.movtery.zalithlauncher.viewmodel.sendDLPlugin
 
@@ -206,6 +212,64 @@ fun GameSettingsScreen(
                                 DLNativeLibsButton()
                             }
                         )
+                    }
+
+                    val context = LocalContext.current
+                    val memoryDiagnostics by produceState(
+                        initialValue = null,
+                        key1 = context
+                    ) {
+                        value = withContext(Dispatchers.IO) {
+                            getMemoryDiagnostics(context)
+                        }
+                    }
+
+                    SettingsCard(
+                        modifier = Modifier.fillMaxWidth(),
+                        position = CardPosition.Middle
+                    ) {
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(16.dp),
+                            verticalArrangement = Arrangement.spacedBy(4.dp)
+                        ) {
+                            Text(
+                                text = stringResource(R.string.settings_game_memory_diagnostics_title),
+                                style = MaterialTheme.typography.titleSmall
+                            )
+                            memoryDiagnostics?.let { memory ->
+                                Text(
+                                    text = stringResource(
+                                        R.string.settings_game_memory_physical,
+                                        memory.physicalTotalBytes.bytesToMB(decimals = 0).toInt()
+                                    ),
+                                    style = MaterialTheme.typography.bodyMedium
+                                )
+                                if (memory.hasSwap) {
+                                    Text(
+                                        text = stringResource(
+                                            R.string.settings_game_memory_swap,
+                                            memory.swapTotalBytes.bytesToMB(decimals = 0).toInt()
+                                        ),
+                                        style = MaterialTheme.typography.bodyMedium
+                                    )
+                                } else {
+                                    Text(
+                                        text = stringResource(R.string.settings_game_memory_no_swap),
+                                        style = MaterialTheme.typography.bodyMedium
+                                    )
+                                }
+                            } ?: Text(
+                                text = stringResource(R.string.settings_game_memory_diagnostics_loading),
+                                style = MaterialTheme.typography.bodyMedium
+                            )
+                            Text(
+                                text = stringResource(R.string.settings_game_memory_swap_note),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
                     }
 
                     IntSliderSettingsCard(
